@@ -14,13 +14,20 @@ export class S3ServiceService {
 
   constructor(private readonly configService: ConfigService) {
     this.s3Client = new S3Client({
-      region: this.configService.getOrThrow('AWS_REGION'),
+      region: 'auto',
+      endpoint: this.configService.getOrThrow('R2_ENDPOINT'),
+      credentials: {
+        accessKeyId: this.configService.getOrThrow('R2_ACCESS_KEY_ID'),
+        secretAccessKey: this.configService.getOrThrow('R2_SECRET_ACCESS_KEY'),
+      },
+      requestChecksumCalculation: 'WHEN_REQUIRED',
+      responseChecksumValidation: 'WHEN_REQUIRED',
     });
   }
   async uploadFile(file: Express.Multer.File, key: string): Promise<void> {
     await this.s3Client.send(
       new PutObjectCommand({
-        Bucket: this.configService.getOrThrow('AWS_BUCKET_NAME'),
+        Bucket: this.configService.getOrThrow('R2_BUCKET_NAME'),
         Key: key,
         Body: file.buffer,
         ContentType: file.mimetype,
@@ -35,7 +42,7 @@ export class S3ServiceService {
     if (key.startsWith('http://') || key.startsWith('https://')) return key;
 
     const command = new GetObjectCommand({
-      Bucket: this.configService.getOrThrow('AWS_BUCKET_NAME'),
+      Bucket: this.configService.getOrThrow('R2_BUCKET_NAME'),
       Key: key,
     });
     const url = await getSignedUrl(this.s3Client, command, {
@@ -47,7 +54,7 @@ export class S3ServiceService {
   async deleteFile(key: string): Promise<void> {
     await this.s3Client.send(
       new DeleteObjectCommand({
-        Bucket: this.configService.getOrThrow('AWS_BUCKET_NAME'),
+        Bucket: this.configService.getOrThrow('R2_BUCKET_NAME'),
         Key: key,
       }),
     );

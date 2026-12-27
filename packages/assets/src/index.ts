@@ -1,2 +1,2 @@
 export const APP_LOGO =
-  'https://public-assets-00.s3.ap-southeast-1.amazonaws.com/app-icon.png';
+  'https://pub-bc8390c3022149bfa374a0431c8d8bcb.r2.dev/app-icon.png';

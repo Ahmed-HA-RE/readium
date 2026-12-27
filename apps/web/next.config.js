@@ -7,11 +7,12 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'public-assets-00.s3.ap-southeast-1.amazonaws.com',
+        hostname:
+          'readium-0.756e349210fb669614ad6921698ee72e.r2.cloudflarestorage.com',
       },
       {
         protocol: 'https',
-        hostname: 'readium-0.s3.ap-southeast-1.amazonaws.com',
+        hostname: 'pub-bc8390c3022149bfa374a0431c8d8bcb.r2.dev',
       },
       {
         protocol: 'https',
