@@ -8,22 +8,22 @@ const socialLinks = [
   {
     name: 'Instagram',
     url: 'https://www.instagram.com/',
-    logo: 'https://public-assets-00.s3.ap-southeast-1.amazonaws.com/instagram-logo.png',
+    logo: 'https://pub-bc8390c3022149bfa374a0431c8d8bcb.r2.dev/instagram-logo.png',
   },
   {
     name: 'LinkedIn',
     url: 'https://www.linkedin.com/',
-    logo: 'https://public-assets-00.s3.ap-southeast-1.amazonaws.com/linkedin-logo.png',
+    logo: 'https://pub-bc8390c3022149bfa374a0431c8d8bcb.r2.dev/linkedin-logo.png',
   },
   {
     name: 'Reddit',
     url: 'https://www.reddit.com/',
-    logo: 'https://public-assets-00.s3.ap-southeast-1.amazonaws.com/reddit-logo.png',
+    logo: 'https://pub-bc8390c3022149bfa374a0431c8d8bcb.r2.dev/reddit-logo.png',
   },
   {
     name: 'Facebook',
     url: 'https://www.facebook.com/',
-    logo: 'https://public-assets-00.s3.ap-southeast-1.amazonaws.com/facebook-logo.png',
+    logo: 'https://pub-bc8390c3022149bfa374a0431c8d8bcb.r2.dev/facebook-logo.png',
   },
 ];
 const EmailFooter = (): React.ReactNode => {

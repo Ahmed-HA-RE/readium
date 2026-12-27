@@ -31,7 +31,7 @@ Readium lets writers publish free or Pro-only stories, and readers discover, lik
 ### Writing
 
 - Rich-text editor (Tiptap) with syntax-highlighted code blocks
-- Cover image uploads to AWS S3
+- Cover image uploads to Cloudflare R2
 - Drafts and publishing, tags and slug-based URLs
 - A **Free / Pro-only** toggle on each story for Pro members
 - A dashboard to manage published stories and drafts
@@ -82,7 +82,7 @@ Readium lets writers publish free or Pro-only stories, and readers discover, lik
 | **Backend**    | NestJS, Prisma 7, Neon (PostgreSQL), Better Auth, Socket.io, class-validator                                                               |
 | **Payments**   | Stripe                                                                                                                                     |
 | **Email**      | Resend, React Email                                                                                                                        |
-| **Storage**    | AWS S3                                                                                                                                     |
+| **Storage**    | Cloudflare R2                                                                                                                              |
 | **Testing**    | Jest                                                                                                                                       |
 | **Deployment** | Render, Vercel                                                                                                                             |
 
@@ -109,7 +109,7 @@ readium/
 - **pnpm 11**
 - A **PostgreSQL** database (the project uses [Neon](https://neon.tech))
 - A **Stripe** account in test mode, and the [Stripe CLI](https://docs.stripe.com/stripe-cli) for local webhooks
-- A **Resend** account and an **AWS S3** bucket
+- A **Resend** account and a **Cloudflare R2** bucket
 - _Optional:_ OAuth apps for Google, GitHub and Twitch
 
 ### Installation
@@ -184,8 +184,9 @@ readium/
 | `APP_BACKEND_URL`, `APP_FRONTEND_URL`        | App origins, used for CORS, Socket.io and email links              |
 | `RESEND_API_KEY`                             | Resend API key                                                     |
 | `EMAIL_DOMAIN`                               | Verified sending domain; emails come from `noreply@<EMAIL_DOMAIN>` |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | AWS credentials for S3 uploads                                     |
-| `AWS_REGION`, `AWS_BUCKET_NAME`              | Region and name of the S3 bucket                                   |
+| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`   | R2 API token credentials for image uploads                         |
+| `R2_BUCKET_NAME`                             | Name of the private R2 bucket for avatars and covers               |
+| `R2_ENDPOINT`                                | R2 endpoint: `https://<ACCOUNT_ID>.r2.cloudflarestorage.com`       |
 | `STRIPE_SECRET_KEY`                          | Stripe secret key (`sk_test_...` locally)                          |
 | `STRIPE_WEBHOOK_SECRET`                      | Signing secret of the Stripe dashboard webhook (production)        |
 | `STRIPE_WEBHOOK_SECRET_DEV`                  | Signing secret printed by `stripe listen` (development)            |

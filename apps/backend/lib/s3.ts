@@ -1,6 +1,15 @@
 import { DeleteObjectCommand, S3Client } from '@aws-sdk/client-s3';
 
-const s3Client = new S3Client({ region: process.env.AWS_REGION });
+const s3Client = new S3Client({
+  region: 'auto',
+  endpoint: process.env.R2_ENDPOINT,
+  credentials: {
+    accessKeyId: process.env.R2_ACCESS_KEY_ID as string,
+    secretAccessKey: process.env.R2_SECRET_ACCESS_KEY as string,
+  },
+  requestChecksumCalculation: 'WHEN_REQUIRED',
+  responseChecksumValidation: 'WHEN_REQUIRED',
+});
 
 /**
  * Deletes one of a user's S3 objects (their avatar or a blog cover) after Better Auth deletes the account.
@@ -15,7 +24,7 @@ export const deleteS3Object = async (key: string): Promise<void> => {
   try {
     await s3Client.send(
       new DeleteObjectCommand({
-        Bucket: process.env.AWS_BUCKET_NAME,
+        Bucket: process.env.R2_BUCKET_NAME,
         Key: key,
       }),
     );
